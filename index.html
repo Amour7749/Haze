@@ -24,20 +24,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;ba
 @keyframes pulse{0%,100%{opacity:.4}50%{opacity:.9}}
 
 /* === HOME SCREEN === */
-#homeScreen{background:#000;padding:calc(50px + var(--safe-t)) 20px 0;overflow:hidden}
+#homeScreen{background:linear-gradient(170deg,#0c0c0c,#141414 30%,#0f0f0f 60%,#0a0a0a);padding:calc(50px + var(--safe-t)) 20px 0;overflow:hidden;position:relative}
 .home-time{text-align:center;font-size:14px;color:var(--sub);margin-bottom:20px}
 .app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 12px;padding:0 4px}
 .app-icon{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;-webkit-touch-callout:none}
 .app-icon:active .icon-box{transform:scale(.88)}
-.icon-box{width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;transition:transform .15s;position:relative}
+.icon-box{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .15s;position:relative;background:rgba(255,255,255,.08) !important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);box-shadow:0 2px 12px rgba(0,0,0,.3)}
 .icon-badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:11px;font-weight:600;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
-.app-label{font-size:11px;color:var(--sub);text-align:center;line-height:1.2;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dock{position:absolute;bottom:0;left:0;right:0;padding:12px 28px calc(12px + var(--safe-b));background:rgba(30,30,30,.75);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.app-label{font-size:11px;color:rgba(255,255,255,.75);text-align:center;line-height:1.2;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.3px}
+.dock{position:absolute;bottom:0;left:0;right:0;padding:14px 28px calc(14px + var(--safe-b));background:rgba(255,255,255,.06);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .dock .app-icon .app-label{display:none}
 .home-dots{text-align:center;padding:14px 0;font-size:8px;color:var(--sub2);letter-spacing:6px}
 
 /* === COMMON NAV === */
-.top-bar{flex-shrink:0;padding:calc(12px + var(--safe-t)) 16px 12px;background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;z-index:10}
+.top-bar{flex-shrink:0;padding:calc(12px + var(--safe-t)) 16px 12px;background:rgba(255,255,255,.04);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px;z-index:10}
 .back-btn{background:none;border:none;color:var(--blue);font-size:17px;cursor:pointer;padding:4px 0;display:flex;align-items:center;gap:2px}
 .back-btn:active{opacity:.5}
 .top-title{flex:1;font-size:17px;font-weight:600;text-align:center}
@@ -76,7 +76,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;ba
 .typing-dot:nth-child(2){animation-delay:.2s}
 .typing-dot:nth-child(3){animation-delay:.4s}
 @keyframes td{0%,60%,100%{opacity:.3;transform:scale(.85)}30%{opacity:1;transform:scale(1)}}
-.input-bar{flex-shrink:0;padding:10px 12px calc(10px + var(--safe-b));background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--border);display:flex;align-items:flex-end;gap:8px}
+.input-bar{flex-shrink:0;padding:10px 12px calc(10px + var(--safe-b));background:rgba(255,255,255,.04);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:flex-end;gap:8px}
 .input-wrap{flex:1;background:rgba(118,118,128,.24);border-radius:22px;padding:4px 4px 4px 16px;display:flex;align-items:flex-end;min-height:42px}
 #chatInput{flex:1;border:none;background:transparent;color:#fff;font-size:16px;line-height:1.4;font-family:inherit;outline:none;resize:none;max-height:120px;padding:7px 0}
 #chatInput::placeholder{color:var(--sub2)}
