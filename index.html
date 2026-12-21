@@ -15,12 +15,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 .page.active{display:flex}
 @keyframes pageIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @keyframes pageOut{from{transform:translateX(0)}to{transform:translateX(-30%);opacity:.5}}
-#lockScreen{background:linear-gradient(160deg,#0a0a1a,#1a0a2e 30%,#0d1b2a 60%,#0a0a1a);z-index:100;cursor:pointer}
-#lockScreen.active{align-items:center;justify-content:center}
-.lock-time{font-size:78px;font-weight:200;letter-spacing:-3px}
-.lock-date{font-size:17px;color:var(--sub);margin-top:6px}
-.lock-hint{position:absolute;bottom:calc(50px + var(--safe-b));font-size:14px;color:var(--sub2);animation:pulse 2.5s ease-in-out infinite}
+/* === LOCK SCREEN === */
+#lockScreen{background:linear-gradient(180deg,#1a2a4a 0%,#2d3f5e 30%,#4a6480 50%,#8aaabe 70%,#c5d8e8 100%);z-index:100;cursor:pointer;overflow:hidden}
+#lockScreen.active{align-items:flex-start;justify-content:flex-start}
+.lock-top{padding:calc(50px + var(--safe-t)) 24px 0;z-index:2;position:relative}
+.lock-time{font-size:64px;font-weight:700;letter-spacing:-2px;line-height:1}
+.lock-date{font-size:20px;font-weight:600;color:rgba(255,255,255,.85);margin-top:4px}
+.lock-hint{position:absolute;bottom:calc(50px + var(--safe-b));left:0;right:0;text-align:center;font-size:14px;color:rgba(255,255,255,.4);animation:pulse 2.5s ease-in-out infinite;z-index:2}
 @keyframes pulse{0%,100%{opacity:.4}50%{opacity:.9}}
+.snow-container{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.snowflake{position:absolute;top:-10px;background:rgba(255,255,255,.8);border-radius:50%;animation:snowfall linear infinite}
+@keyframes snowfall{0%{transform:translateY(-10px) translateX(0);opacity:1}50%{transform:translateY(50vh) translateX(30px);opacity:.8}100%{transform:translateY(100vh) translateX(-20px);opacity:0}}
 #homeScreen{background:linear-gradient(170deg,#0c0c0c,#141414 30%,#0f0f0f 60%,#0a0a0a);padding:calc(30px + var(--safe-t)) 20px 0;position:relative}
 .home-time{text-align:center;font-size:14px;color:var(--sub);margin-bottom:20px}
 .app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;padding:0 4px}
@@ -108,8 +113,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 </head>
 <body>
 <div class="page active" id="lockScreen" onclick="unlock()">
+<div class="snow-container" id="snowContainer"></div>
+<div class="lock-top">
 <div class="lock-time" id="lockTime">00:00</div>
 <div class="lock-date" id="lockDate"></div>
+</div>
 <div class="lock-hint">轻触解锁</div>
 </div>
 <div class="page" id="homeScreen">
