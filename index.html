@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="lock-bg">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -9,9 +9,18 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0a0a0a;--text:#fff;--sub:rgba(235,235,245,.6);--sub2:rgba(235,235,245,.3);--border:rgba(84,84,88,.35);--card:rgba(28,28,30,.92);--blue:#0a84ff;--green:#30d158;--red:#ff453a;--orange:#ff9f0a;--purple:#bf5af2;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
-html,body{height:100%;margin:0;padding:0;background:var(--canvas,#0a0a0a);overflow:hidden}
+html,body{height:100%;margin:0;padding:0;background-repeat:no-repeat;background-size:cover;overflow:hidden}
+/* 全屏兜底：html 用纯色铺满整个屏幕画布(canvas，含安全区)，body 用与页面一致的真实渐变；只靠 class 切换，不依赖 JS 读取样式，独立模式绝不再露黑块 */
+html.lock-bg{background-color:#4b5764}
+body.lock-bg{background-color:#1a2a3d;background-image:linear-gradient(180deg,#0a1526 0%,#132642 18%,#22456b 36%,#3d678c 54%,#6186a8 68%,#93b2c9 80%,#c4d6e3 100%)}
+html.home-bg{background-color:#101012}
+body.home-bg{background-color:#0c0c0c;background-image:linear-gradient(170deg,#0c0c0c,#141414 30%,#0f0f0f 60%,#0a0a0a)}
 body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none}
-.page{position:fixed;inset:0;display:none;flex-direction:column;overflow:hidden}
+/* 遮罩也写死：锁屏底部与雪景遮罩一致，主屏无遮罩 */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none}
+body.lock-bg::before{background:linear-gradient(180deg,transparent 44%,rgba(8,16,28,.28) 66%,rgba(6,12,22,.58) 100%)}
+body.home-bg::before{background:none}
+.page{position:fixed;inset:0;z-index:1;display:none;flex-direction:column;overflow:hidden}
 .page.active{display:flex}
 @keyframes pageIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @keyframes pageOut{from{transform:translateX(0)}to{transform:translateX(-30%);opacity:.5}}
@@ -33,12 +42,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 .ls-date{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding-top:9px}
 .ls-date .d1{font-family:"SF Pro Display","Helvetica Neue",-apple-system,sans-serif;font-size:13.5px;font-weight:500;line-height:1.12;letter-spacing:.1px;color:rgba(255,255,255,.88);text-shadow:0 1px 6px rgba(0,0,0,.24)}
 .ls-date .d2{font-family:"SF Pro Display","Helvetica Neue",-apple-system,sans-serif;font-size:21px;font-weight:600;line-height:1.14;letter-spacing:-.5px;color:rgba(255,255,255,.96);white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.26)}
-/* 图二风格：英文引言 + 日出日落，整组居中、无框、干净白字 */
-.ls-insight{position:absolute;top:calc(164px + var(--safe-t));left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:34px;padding:0 20px}
-.ls-quote-wrap{flex:0 1 172px;width:172px;min-width:0;display:flex;flex-direction:column;cursor:pointer}
+/* 图二风格：英文引言 + 日出日落，整组居中；无框框，纯文字带阴影，拉开三块间距 */
+.ls-insight{position:absolute;top:calc(184px + var(--safe-t));left:20px;right:20px;z-index:3;display:flex;align-items:center;justify-content:center;gap:48px;padding:0;background:none;border-radius:0}
+.ls-quote-wrap{flex:0 1 166px;width:166px;min-width:0;display:flex;flex-direction:column;cursor:pointer}
 .ls-quote-wrap:active{opacity:.65}
-.ls-quote{font-family:"SF Pro Display","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Avenir Next",sans-serif;font-size:15.5px;font-weight:600;line-height:1.4;letter-spacing:.1px;color:#fff;white-space:pre-line;text-shadow:0 1px 10px rgba(0,0,0,.35);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
-.ls-sun{display:flex;align-items:flex-start;gap:20px;flex-shrink:0}
+.ls-quote{font-family:"SF Pro Display","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Avenir Next",sans-serif;font-size:14.5px;font-weight:600;line-height:1.42;letter-spacing:.1px;color:rgba(255,255,255,.97);white-space:pre-line;text-shadow:0 1px 8px rgba(0,0,0,.4);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.ls-sun{display:flex;align-items:flex-start;gap:34px;flex-shrink:0}
 .sun-item{display:flex;flex-direction:column;align-items:center;gap:5px;font-family:"SF Pro Display","Helvetica Neue",-apple-system,sans-serif;font-size:13px;font-weight:500;letter-spacing:.6px;color:rgba(255,255,255,.96);text-shadow:0 1px 6px rgba(0,0,0,.32)}
 .sun-item svg{width:26px;height:26px;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
 .ls-notif{position:absolute;left:0;right:0;bottom:calc(96px + var(--safe-b));padding:0 16px;z-index:4}
@@ -60,8 +69,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 .glass-circle::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.06) 42%,transparent 60%);pointer-events:none}
 .glass-circle svg{position:relative;z-index:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .glass-circle:active{transform:scale(.92);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 2px rgba(0,0,0,.14),0 4px 14px rgba(0,0,0,.24)}
-.ls-music{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:rgba(255,255,255,.92);text-shadow:0 1px 5px rgba(0,0,0,.4)}
-.ls-music .heart{font-size:15px}
+.ls-music{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:rgba(205,222,236,.82);text-shadow:0 1px 5px rgba(0,0,0,.3);letter-spacing:.3px}
+.ls-music .heart{font-size:15px;color:rgba(220,234,245,.9)}
 .home-indicator{position:absolute;bottom:calc(8px + var(--safe-b));left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.9);z-index:5;pointer-events:none}
 @media (display-mode:standalone){.home-indicator{display:none}}
 /* === HOME SCREEN === */
@@ -163,7 +172,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 .s-row-arrow{color:var(--sub2);font-size:14px}
 </style>
 </head>
-<body>
+<body class="lock-bg">
 <div class="page active" id="lockScreen" onclick="unlock()">
 <div class="ls-scene">
   <div class="ls-moon"></div>
@@ -461,9 +470,12 @@ function makeSnow(){const c=document.getElementById("snowContainer");if(!c)retur
 function updateClocks(){const n=new Date(),t=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");const mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],dy=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];const lt=document.getElementById("lockTime");if(lt)lt.textContent=t;const ds=document.getElementById("lockDateShort");if(ds)ds.textContent=(n.getMonth()+1)+"/"+n.getDate();const ds2=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"],dstr=(n.getMonth()+1)+"月"+n.getDate()+"日 "+ds2[n.getDay()];const dl=document.getElementById("lockDateLong");if(dl)dl.textContent=dy[n.getDay()]+" "+mo[n.getMonth()]+" "+n.getDate();const ht=document.getElementById("homeTime");if(ht)ht.textContent=t+" · "+dstr}
 function renderApps(){const grid=document.getElementById("appGrid"),dock=document.getElementById("dock");grid.innerHTML="";dock.innerHTML="";APPS.forEach(a=>{DOCK_IDS.includes(a.id)?dock.appendChild(makeAppIcon(a)):grid.appendChild(makeAppIcon(a))})}
 function makeAppIcon(a){const d=document.createElement("div");d.className="app-icon";d.onclick=()=>openApp(a.page);const b=document.createElement("div");b.className="icon-box";b.style.background=a.color;b.textContent=a.icon;if(a.id==="wx"&&roles.length>0){const badge=document.createElement("div");badge.className="icon-badge";badge.textContent=roles.length;b.appendChild(badge)}const l=document.createElement("div");l.className="app-label";l.textContent=a.label;d.appendChild(b);d.appendChild(l);return d}
-/* 全屏(Core/Safari 独立模式)下页面底部安全区会露出页面画布色，这里把画布色设成与当前页面底部一致，避免出现黑块 */
-const PAGE_CANVAS={lockScreen:"#4b5764",homeScreen:"#1c1c1c"};
-function setCanvasBg(id){document.documentElement.style.setProperty("--canvas",PAGE_CANVAS[id]||"#0a0a0a")}
+/* 全屏兜底：只切换 html/body 的 class，背景由 CSS 写死。不读取 getComputedStyle，规避 iOS WKWebView 上取值异常导致兜底失效，独立模式绝不再露黑块 */
+function setCanvasBg(id){
+  const cls=(id==="lockScreen")?"lock-bg":"home-bg";
+  if(document.documentElement.className!==cls)document.documentElement.className=cls;
+  if(document.body.className!==cls)document.body.className=cls;
+}
 function showPage(id){document.querySelectorAll(".page.active").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");setCanvasBg(id)}
 function openApp(pageId){showPage(pageId)}
 function unlock(){showPage("homeScreen")}
