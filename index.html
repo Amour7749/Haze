@@ -9,11 +9,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0a0a0a;--text:#fff;--sub:rgba(235,235,245,.6);--sub2:rgba(235,235,245,.3);--border:rgba(84,84,88,.35);--card:rgba(28,28,30,.92);--blue:#0a84ff;--green:#30d158;--red:#ff453a;--orange:#ff9f0a;--purple:#bf5af2;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
-html,body{height:100%;margin:0;padding:0;background:#0a0a0a;overflow:hidden}
+html,body{height:100%;margin:0;padding:0;background:var(--canvas,#0a0a0a);overflow:hidden}
 body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none}
 .page{position:fixed;inset:0;display:none;flex-direction:column;overflow:hidden}
 .page.active{display:flex}
-/* === LOCK SCREEN === */
+@keyframes pageIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes pageOut{from{transform:translateX(0)}to{transform:translateX(-30%);opacity:.5}}
+/* === LOCK SCREEN (雪景玻璃质感) === */
 #lockScreen{background:linear-gradient(180deg,#0a1526 0%,#132642 18%,#22456b 36%,#3d678c 54%,#6186a8 68%,#93b2c9 80%,#c4d6e3 100%);z-index:100;cursor:pointer;overflow:hidden}
 .ls-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .ls-moon{position:absolute;top:22%;right:16%;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(226,238,248,.85) 0%,rgba(190,214,232,.35) 45%,transparent 72%);filter:blur(2px)}
@@ -25,20 +27,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 .snow-container{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .snowflake{position:absolute;top:-12px;background:rgba(255,255,255,.9);border-radius:50%;animation:snowfall linear infinite}
 @keyframes snowfall{0%{transform:translateY(-12px) translateX(0);opacity:1}50%{transform:translateY(52vh) translateX(28px);opacity:.85}100%{transform:translateY(108vh) translateX(-18px);opacity:0}}
-.ls-status{position:absolute;top:calc(8px + var(--safe-t));left:0;right:0;padding:0 22px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.25);z-index:3}
-.ls-status .ls-carrier{display:flex;align-items:center;gap:6px}
-.ls-status .ls-right{display:flex;align-items:center;gap:6px;font-size:12px}
-.ls-status .sig{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
-.ls-status .sig i{display:block;width:3px;border-radius:1.5px;background:#fff}
-.ls-status .sig i:nth-child(1){height:4px}
-.ls-status .sig i:nth-child(2){height:6px}
-.ls-status .sig i:nth-child(3){height:8px}
-.ls-status .sig i:nth-child(4){height:11px}
-.ls-status .ic{display:inline-flex;align-items:center;justify-content:center}
-.ls-bat{display:inline-flex;align-items:center;gap:3px}
-.ls-bat i{display:inline-block;width:22px;height:11px;border:1.5px solid rgba(255,255,255,.9);border-radius:3px;position:relative;overflow:hidden}
-.ls-bat i::before{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:62%;background:#fff;border-radius:1px}
-.ls-bat i::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:4px;background:rgba(255,255,255,.9);border-radius:0 2px 2px 0}
 .ls-close{position:absolute;top:calc(44px + var(--safe-t));left:20px;font-size:26px;line-height:1;color:rgba(255,255,255,.92);z-index:4;text-shadow:0 1px 4px rgba(0,0,0,.25)}
 .ls-clock{position:absolute;top:calc(50px + var(--safe-t));left:0;right:0;display:flex;justify-content:center;align-items:flex-start;gap:14px;z-index:3;text-shadow:0 2px 12px rgba(0,0,0,.28)}
 .ls-time{font-size:48px;font-weight:800;letter-spacing:-2px;line-height:1}
@@ -46,10 +34,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 .ls-date .d1{font-size:15px;font-weight:600;opacity:.9}
 .ls-date .d2{font-size:23px;font-weight:700;white-space:nowrap}
 .ls-chips{position:absolute;top:calc(132px + var(--safe-t));left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:0 26px;z-index:3}
-.ls-weather{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.3)}
-.ls-weather .ring{position:relative;width:60px;height:60px;border-radius:50%;border:1px solid rgba(255,255,255,.36);display:flex;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 6px 18px rgba(0,0,0,.16)}
-.ls-note{font-size:11px;color:rgba(255,255,255,.7);line-height:1.5;text-align:right;max-width:130px;text-shadow:0 1px 4px rgba(0,0,0,.35)}
-.ls-note .flakes{font-size:18px;letter-spacing:2px;color:rgba(255,255,255,.9);margin-top:2px}
+.ls-weather{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:rgba(255,255,255,.9);text-shadow:0 1px 4px rgba(0,0,0,.3)}
+.ls-weather .ring{position:relative;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.36);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:700;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 6px 18px rgba(0,0,0,.16);transition:transform .16s cubic-bezier(.2,.8,.3,1)}
+.ls-weather .ring:active{transform:scale(.94)}
+.ls-weather .w-ico{display:flex;align-items:center;justify-content:center;height:20px;line-height:0}
+.ls-weather .w-ico svg{width:20px;height:20px;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
+.ls-weather .w-temp{font-size:14px;font-weight:700;letter-spacing:-.3px;line-height:1}
+.ls-note{font-size:11px;color:rgba(255,255,255,.72);line-height:1.5;text-align:right;max-width:150px;text-shadow:0 1px 4px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.ls-note .w-range{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);white-space:nowrap}
+.ls-note .w-sub{font-size:11px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .ls-notif{position:absolute;left:0;right:0;bottom:calc(96px + var(--safe-b));padding:0 16px;z-index:4}
 .ls-notif:empty{display:none}
 .ls-notif-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 4px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
@@ -74,7 +67,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 .home-indicator{position:absolute;bottom:calc(8px + var(--safe-b));left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.9);z-index:5;pointer-events:none}
 @media (display-mode:standalone){.home-indicator{display:none}}
 /* === HOME SCREEN === */
-#homeScreen{background:linear-gradient(170deg,#0c0c0c,#141414 30%,#0f0f0f 60%,#0a0a0a);padding:calc(30px + var(--safe-t)) 20px 0;position:relative}
+#homeScreen{background:linear-gradient(170deg,#0c0c0c,#141414 30%,#0f0f0f 60%,#0a0a0a);padding:calc(30px + var(--safe-t)) 20px 0}
 .home-time{text-align:center;font-size:14px;color:var(--sub);margin-bottom:20px}
 .app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;padding:0 4px}
 .app-icon{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;-webkit-touch-callout:none}
@@ -182,20 +175,25 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
   </div>
   <div class="snow-container" id="snowContainer"></div>
 </div>
-<div class="ls-status">
-  <div class="ls-carrier"><span>中国移动</span><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff" stroke="none"/><path d="M17 9l5 6M22 9l-5 6"/></svg></span></div>
-  <div class="ls-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="ic"><svg width="15" height="11" viewBox="0 0 24 18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M2 6.5a15 15 0 0 1 20 0"/><path d="M5.5 10.5a10 10 0 0 1 13 0"/><path d="M9 14.5a5 5 0 0 1 6 0"/></svg></span><span class="ls-bat"><i></i>62</span></div>
-</div>
 <div class="ls-close">✕</div>
 <div class="ls-clock">
   <div class="ls-time" id="lockTime">00:43</div>
   <div class="ls-date"><div class="d1" id="lockDateShort">1/18</div><div class="d2" id="lockDateLong">Sun Oct 25</div></div>
 </div>
 <div class="ls-chips">
-  <div class="ls-weather"><div class="ring"><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5S5 10.6 5 15a7 7 0 0 0 14 0c0-4.4-7-12.5-7-12.5z"/></svg></span><span>66%</span></div><span>冻雨</span></div>
-  <div class="ls-note"><div>❄️  winter is coming…</div><div class="flakes">✻ ❄ ✻ ❄</div></div>
+  <div class="ls-weather">
+    <div class="ring" id="lsWeatherRing" onclick="event.stopPropagation();refreshWeather(true)" title="点击刷新天气">
+      <span class="w-ico" id="lsWIcon"></span>
+      <span class="w-temp" id="lsWTemp">--°</span>
+    </div>
+    <span id="lsWDesc">加载中</span>
+  </div>
+  <div class="ls-note">
+    <div class="w-range" id="lsWRange">最高 --° 最低 --°</div>
+    <div class="w-sub" id="lsWSub">定位中…</div>
+  </div>
 </div>
-<!-- 锁屏通知区：现在留空，等微信模块接入后由 JS 动态注入（:empty 时自动隐藏） -->
+<!-- 锁屏通知区：现在留空，等微信模块接入后由 JS 动态注入通知卡片（:empty 时自动隐藏） -->
 <div class="ls-notif" id="lockNotifs"></div>
 <div class="ls-toolbar">
   <button type="button" class="glass-circle" onclick="event.stopPropagation()" aria-label="手电筒"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8.5 3h7l1 4h-9l1-4z" fill="#fff"/><path d="M9 7v3l-1 2v9h8v-9l-1-2V7"/></svg></button>
@@ -250,14 +248,98 @@ const APPS=[{id:"wx",icon:"💬",label:"微信",color:"#07c160",page:"wxPage"},{
 const DOCK_IDS=["phone","wx","album","settings"];
 let api={base:"",key:"",model:"claude-opus-4-6"};
 let roles=[],chats={},curRole=null,sending=!1;
-function init(){loadData();renderApps();makeSnow();updateClocks();setInterval(updateClocks,1e3);renderWxList();renderRoleSettings();updateApiStatus()}
+function init(){setCanvasBg("lockScreen");loadData();renderApps();makeSnow();updateClocks();setInterval(updateClocks,1e3);renderWxList();renderRoleSettings();updateApiStatus();initWeather()}
+/* === 真实天气：Open-Meteo 免费接口（无需 Key），定位优先 GPS，其次 IP，失败用上次缓存 === */
+let weatherBusy=false,lastWeatherTs=0;
+function weatherSvg(kind){
+  const S='fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+  const sun='<circle cx="12" cy="12" r="4.1"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/>';
+  const moon='<path d="M20.2 14.4A8.2 8.2 0 0 1 9.6 3.8a8.2 8.2 0 1 0 10.6 10.6z"/>';
+  const cloud='<path d="M7.6 18.6h8.6a3.7 3.7 0 0 0 .4-7.38A5.8 5.8 0 0 0 5.8 9.9a3.95 3.95 0 0 0 1.8 8.7z"/>';
+  const cloudLow='<path d="M7.4 16.6h8.6a3.6 3.6 0 0 0 .4-7.18A5.7 5.7 0 0 0 5.6 8.1 3.85 3.85 0 0 0 7.4 16.6z"/>';
+  let g=cloud;
+  if(kind==="sun")g=sun;
+  else if(kind==="moon")g=moon;
+  else if(kind==="partly")g='<circle cx="17.4" cy="7" r="2.7"/><path d="M17.4 1.6v1.6M22.8 7h-1.6M21.2 3.2l-1.1 1.1M13.6 3.2l1.1 1.1"/>'+cloud;
+  else if(kind==="overcast")g='<path d="M9.6 12.9A5.6 5.6 0 0 1 20 11.6a3.9 3.9 0 0 1 1.2 7.5H8.8a3.7 3.7 0 0 1 .8-6.2z" opacity=".5"/>'+cloud;
+  else if(kind==="fog")g='<path d="M3.6 8.2h12M6.8 12h13.4M4.2 15.8h12.6M8 19.6h8"/>';
+  else if(kind==="rain")g=cloudLow+'<path d="M8.4 19.2l-.7 2.3M12.4 19.2l-.7 2.3M16.4 19.2l-.7 2.3"/>';
+  else if(kind==="snow")g=cloudLow+'<circle cx="8.2" cy="19.7" r="1" fill="#fff" stroke="none"/><circle cx="12.2" cy="21.3" r="1" fill="#fff" stroke="none"/><circle cx="16.2" cy="19.7" r="1" fill="#fff" stroke="none"/>';
+  else if(kind==="thunder")g=cloudLow+'<path d="M12.6 16.6l-2.1 3.4h2.3l-1.1 3.2 3.6-4.4h-2.3l1.1-2.2z" fill="#fff" stroke="none"/>';
+  return '<svg viewBox="0 0 24 24" '+S+'>'+g+'</svg>';
+}
+function wmoInfo(c){
+  if(c===0)return{t:"晴朗",k:"sun"};
+  if(c===1)return{t:"晴间多云",k:"partly"};
+  if(c===2)return{t:"多云",k:"cloud"};
+  if(c===3)return{t:"阴",k:"overcast"};
+  if(c===45||c===48)return{t:"雾",k:"fog"};
+  if(c>=51&&c<=57)return{t:"毛毛雨",k:"rain"};
+  if(c>=61&&c<=65)return{t:"雨",k:"rain"};
+  if(c===66||c===67)return{t:"冻雨",k:"rain"};
+  if(c>=71&&c<=77)return{t:"雪",k:"snow"};
+  if(c>=80&&c<=82)return{t:"阵雨",k:"rain"};
+  if(c>=85&&c<=86)return{t:"阵雪",k:"snow"};
+  if(c>=95)return{t:"雷阵雨",k:"thunder"};
+  return{t:"多云",k:"cloud"};
+}
+function renderWeather(w){
+  if(!w||w.code==null)return;
+  const info=wmoInfo(w.code),kind=(info.k==="sun"&&!w.isDay)?"moon":info.k;
+  const ic=document.getElementById("lsWIcon");if(ic)ic.innerHTML=weatherSvg(kind);
+  const t=document.getElementById("lsWTemp");if(t)t.textContent=Math.round(w.temp)+"°";
+  const d=document.getElementById("lsWDesc");if(d)d.textContent=info.t;
+  const rg=document.getElementById("lsWRange");if(rg)rg.textContent="最高 "+Math.round(w.max)+"° 最低 "+Math.round(w.min)+"°";
+  const sub=document.getElementById("lsWSub");
+  if(sub){const bits=[];if(w.city)bits.push(w.city);if(w.app!=null)bits.push("体感 "+Math.round(w.app)+"°");if(w.hum!=null)bits.push("湿度 "+w.hum+"%");sub.textContent=bits.join(" · ")}
+}
+function getPosition(){
+  return new Promise(resolve=>{
+    const fallback=async()=>{
+      try{const r=await fetch("https://ipwho.is/?lang=zh-CN");const j=await r.json();if(j&&j.success!==false&&j.latitude!=null){resolve({lat:j.latitude,lon:j.longitude,city:j.city||""});return}}catch(e){}
+      resolve({lat:39.9042,lon:116.4074,city:"北京"});
+    };
+    if(!navigator.geolocation){fallback();return}
+    navigator.geolocation.getCurrentPosition(
+      p=>resolve({lat:p.coords.latitude,lon:p.coords.longitude,city:""}),
+      fallback,
+      {timeout:6000,maximumAge:600000,enableHighAccuracy:false}
+    );
+  });
+}
+async function refreshWeather(manual){
+  if(weatherBusy)return;weatherBusy=true;
+  if(manual){const d=document.getElementById("lsWDesc");if(d)d.textContent="更新中…"}
+  try{
+    const pos=await getPosition();
+    const u="https://api.open-meteo.com/v1/forecast?latitude="+pos.lat.toFixed(4)+"&longitude="+pos.lon.toFixed(4)+"¤t=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
+    const r=await fetch(u);if(!r.ok)throw new Error("weather "+r.status);
+    const j=await r.json();
+    const w={temp:j.current.temperature_2m,hum:j.current.relative_humidity_2m,app:j.current.apparent_temperature,isDay:j.current.is_day===1,code:j.current.weather_code,max:j.daily.temperature_2m_max[0],min:j.daily.temperature_2m_min[0],city:pos.city||"",ts:Date.now()};
+    renderWeather(w);lastWeatherTs=w.ts;
+    try{localStorage.setItem("lp_weather",JSON.stringify(w))}catch(e){}
+  }catch(err){
+    let c=null;try{c=JSON.parse(localStorage.getItem("lp_weather")||"null")}catch(e){}
+    if(c){renderWeather(c);lastWeatherTs=c.ts||0}else{const d=document.getElementById("lsWDesc");if(d)d.textContent="天气获取失败";const s=document.getElementById("lsWSub");if(s)s.textContent="点击圆环重试"}
+  }
+  weatherBusy=false;
+}
+function initWeather(){
+  try{const c=JSON.parse(localStorage.getItem("lp_weather")||"null");if(c){renderWeather(c);lastWeatherTs=c.ts||0}}catch(e){}
+  refreshWeather();
+  setInterval(()=>refreshWeather(),15*60*1000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastWeatherTs>15*60*1000)refreshWeather()});
+}
 function loadData(){try{const a=localStorage.getItem("lp_api");if(a)api=JSON.parse(a);const r=localStorage.getItem("lp_roles");if(r)roles=JSON.parse(r);const c=localStorage.getItem("lp_chats");if(c)chats=JSON.parse(c)}catch(e){}}
 function saveData(){localStorage.setItem("lp_api",JSON.stringify(api));localStorage.setItem("lp_roles",JSON.stringify(roles));localStorage.setItem("lp_chats",JSON.stringify(chats))}
 function makeSnow(){const c=document.getElementById("snowContainer");if(!c)return;let h="";for(let i=0;i<46;i++){const s=(2+Math.random()*4).toFixed(1),l=(Math.random()*100).toFixed(1),dur=(6+Math.random()*9).toFixed(1),delay=(-Math.random()*15).toFixed(1),op=(.35+Math.random()*.6).toFixed(2);h+='<div class="snowflake" style="left:'+l+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+dur+'s;animation-delay:'+delay+'s;opacity:'+op+'"></div>'}c.innerHTML=h}
 function updateClocks(){const n=new Date(),t=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");const mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],dy=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];const lt=document.getElementById("lockTime");if(lt)lt.textContent=t;const ds=document.getElementById("lockDateShort");if(ds)ds.textContent=(n.getMonth()+1)+"/"+n.getDate();const dl=document.getElementById("lockDateLong");if(dl)dl.textContent=dy[n.getDay()]+" "+mo[n.getMonth()]+" "+n.getDate();const ds2=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"],dstr=(n.getMonth()+1)+"月"+n.getDate()+"日 "+ds2[n.getDay()];const ht=document.getElementById("homeTime");if(ht)ht.textContent=t+" · "+dstr}
 function renderApps(){const grid=document.getElementById("appGrid"),dock=document.getElementById("dock");grid.innerHTML="";dock.innerHTML="";APPS.forEach(a=>{DOCK_IDS.includes(a.id)?dock.appendChild(makeAppIcon(a)):grid.appendChild(makeAppIcon(a))})}
 function makeAppIcon(a){const d=document.createElement("div");d.className="app-icon";d.onclick=()=>openApp(a.page);const b=document.createElement("div");b.className="icon-box";b.style.background=a.color;b.textContent=a.icon;if(a.id==="wx"&&roles.length>0){const badge=document.createElement("div");badge.className="icon-badge";badge.textContent=roles.length;b.appendChild(badge)}const l=document.createElement("div");l.className="app-label";l.textContent=a.label;d.appendChild(b);d.appendChild(l);return d}
-function showPage(id){document.querySelectorAll(".page.active").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active")}
+/* 全屏(Core/Safari 独立模式)下页面底部安全区会露出页面画布色，这里把画布色设成与当前页面底部一致，避免出现黑块 */
+const PAGE_CANVAS={lockScreen:"#4b5764",homeScreen:"#1c1c1c"};
+function setCanvasBg(id){document.documentElement.style.setProperty("--canvas",PAGE_CANVAS[id]||"#0a0a0a")}
+function showPage(id){document.querySelectorAll(".page.active").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");setCanvasBg(id)}
 function openApp(pageId){showPage(pageId)}
 function unlock(){showPage("homeScreen")}
 function goHome(){showPage("homeScreen");renderApps()}
