@@ -27,21 +27,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 .snow-container{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .snowflake{position:absolute;top:-12px;background:rgba(255,255,255,.9);border-radius:50%;animation:snowfall linear infinite}
 @keyframes snowfall{0%{transform:translateY(-12px) translateX(0);opacity:1}50%{transform:translateY(52vh) translateX(28px);opacity:.85}100%{transform:translateY(108vh) translateX(-18px);opacity:0}}
-.ls-clock{position:absolute;top:calc(50px + var(--safe-t));left:0;right:0;display:flex;justify-content:center;align-items:flex-start;gap:14px;z-index:3;text-shadow:0 2px 12px rgba(0,0,0,.28)}
-.ls-time{font-size:48px;font-weight:800;letter-spacing:-2px;line-height:1}
-.ls-date{padding-top:5px;line-height:1.12}
-.ls-date .d1{font-size:15px;font-weight:600;opacity:.9}
-.ls-date .d2{font-size:23px;font-weight:700;white-space:nowrap}
-.ls-chips{position:absolute;top:calc(132px + var(--safe-t));left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:0 26px;z-index:3}
-.ls-weather{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:rgba(255,255,255,.9);text-shadow:0 1px 4px rgba(0,0,0,.3)}
-.ls-weather .ring{position:relative;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.36);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:700;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 6px 18px rgba(0,0,0,.16);transition:transform .16s cubic-bezier(.2,.8,.3,1)}
-.ls-weather .ring:active{transform:scale(.94)}
-.ls-weather .w-ico{display:flex;align-items:center;justify-content:center;height:20px;line-height:0}
-.ls-weather .w-ico svg{width:20px;height:20px;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
-.ls-weather .w-temp{font-size:14px;font-weight:700;letter-spacing:-.3px;line-height:1}
-.ls-note{font-size:11px;color:rgba(255,255,255,.72);line-height:1.5;text-align:right;max-width:150px;text-shadow:0 1px 4px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:flex-end;gap:2px}
-.ls-note .w-range{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);white-space:nowrap}
-.ls-note .w-sub{font-size:11px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+/* 锁屏时钟：左大时间 + 右小日期（无边框），玻璃质感渐变字，SF 风格 */
+.ls-clock{position:absolute;top:calc(72px + var(--safe-t));left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:12px}
+.ls-time{position:relative;font-family:"SF Pro Display","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Avenir Next",sans-serif;font-size:clamp(74px,21.5vw,86px);font-weight:600;line-height:.95;letter-spacing:1px;transform:scaleX(1.04);transform-origin:center;background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.78) 34%,rgba(255,255,255,.46) 76%,rgba(255,255,255,.62) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.45)) drop-shadow(0 8px 22px rgba(0,0,0,.3))}
+.ls-date{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding-top:9px}
+.ls-date .d1{font-family:"SF Pro Display","Helvetica Neue",-apple-system,sans-serif;font-size:13.5px;font-weight:500;line-height:1.12;letter-spacing:.1px;color:rgba(255,255,255,.88);text-shadow:0 1px 6px rgba(0,0,0,.24)}
+.ls-date .d2{font-family:"SF Pro Display","Helvetica Neue",-apple-system,sans-serif;font-size:21px;font-weight:600;line-height:1.14;letter-spacing:-.5px;color:rgba(255,255,255,.96);white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.26)}
+/* 图二风格：英文引言 + 日出日落，整组居中、无框、干净白字 */
+.ls-insight{position:absolute;top:calc(164px + var(--safe-t));left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:34px;padding:0 20px}
+.ls-quote-wrap{flex:0 1 172px;width:172px;min-width:0;display:flex;flex-direction:column;cursor:pointer}
+.ls-quote-wrap:active{opacity:.65}
+.ls-quote{font-family:"SF Pro Display","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Avenir Next",sans-serif;font-size:15.5px;font-weight:600;line-height:1.4;letter-spacing:.1px;color:#fff;white-space:pre-line;text-shadow:0 1px 10px rgba(0,0,0,.35);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.ls-sun{display:flex;align-items:flex-start;gap:20px;flex-shrink:0}
+.sun-item{display:flex;flex-direction:column;align-items:center;gap:5px;font-family:"SF Pro Display","Helvetica Neue",-apple-system,sans-serif;font-size:13px;font-weight:500;letter-spacing:.6px;color:rgba(255,255,255,.96);text-shadow:0 1px 6px rgba(0,0,0,.32)}
+.sun-item svg{width:26px;height:26px;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
 .ls-notif{position:absolute;left:0;right:0;bottom:calc(96px + var(--safe-b));padding:0 16px;z-index:4}
 .ls-notif:empty{display:none}
 .ls-notif-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 4px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
@@ -74,9 +73,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 .icon-box{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .15s;position:relative;background:rgba(255,255,255,.08) !important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);box-shadow:0 2px 12px rgba(0,0,0,.3)}
 .icon-badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:11px;font-weight:600;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .app-label{font-size:11px;color:rgba(255,255,255,.75);text-align:center;line-height:1.2;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.3px}
-.dock{position:fixed;bottom:0;left:0;right:0;padding:10px 26px calc(6px + var(--safe-b));background:rgba(30,30,30,.94);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;z-index:50}
+.dock{position:fixed;bottom:0;left:0;right:0;padding:8px 24px 9px;background:linear-gradient(180deg,rgba(26,26,28,.80) 0%,rgba(16,16,18,.96) 100%);backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);border-top:1px solid rgba(255,255,255,.06);display:grid;grid-template-columns:repeat(4,1fr);gap:12px;z-index:50}
 .dock .app-icon .app-label{display:none}
-.home-dots{text-align:center;padding:12px 0 84px;font-size:8px;color:var(--sub2);letter-spacing:6px}
+.dock .icon-box{width:58px;height:58px;font-size:23px}
+.home-dots{text-align:center;padding:12px 0 74px;font-size:8px;color:var(--sub2);letter-spacing:6px}
 .top-bar{flex-shrink:0;padding:calc(12px + var(--safe-t)) 16px 12px;background:rgba(255,255,255,.04);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px;z-index:10}
 .back-btn{background:none;border:none;color:var(--blue);font-size:17px;cursor:pointer;padding:4px 0;display:flex;align-items:center;gap:2px}
 .back-btn:active{opacity:.5}
@@ -128,6 +128,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 .field input,.field textarea,.field select{width:100%;background:rgba(118,118,128,.24);border:none;border-radius:10px;padding:11px 13px;color:#fff;font-size:15px;font-family:inherit;outline:none}
 .field input:focus,.field textarea:focus{background:rgba(118,118,128,.36)}
 .field textarea{resize:vertical;min-height:70px;line-height:1.5}
+#quoteInput{width:100%;min-height:104px;padding:16px 17px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 2px 8px rgba(0,0,0,.18);font-family:"Baskerville","Didot",Georgia,"Times New Roman",serif;font-style:italic;font-size:18px;line-height:1.62;color:#fff;outline:none;resize:none}
+#quoteInput:focus{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.24)}
+#quoteInput::placeholder{color:rgba(255,255,255,.28)}
+/* 锁屏文案弹窗：ins 风磨砂玻璃 + 灰色胶囊按钮 */
+#quoteModal .modal-card{width:min(340px,88vw);padding:28px 24px 20px;border-radius:32px;background:linear-gradient(180deg,rgba(40,40,44,.78) 0%,rgba(22,22,24,.86) 100%);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(34px) saturate(170%);-webkit-backdrop-filter:blur(34px) saturate(170%);box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 26px 70px rgba(0,0,0,.55)}
+#quoteModal .modal-card h2{font-family:"SF Pro Display","Helvetica Neue",-apple-system,sans-serif;font-size:15px;font-weight:500;letter-spacing:6px;padding-left:6px;color:rgba(255,255,255,.92);margin-bottom:22px}
+#quoteModal .field{margin-bottom:18px}
+#quoteModal .field label{font-size:10.5px;font-weight:500;letter-spacing:2px;color:rgba(255,255,255,.42);margin-bottom:8px}
+#quoteModal .btn{height:50px;padding:0 0 0 4px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:4px;margin-top:0;transition:transform .16s ease,opacity .16s ease}
+#quoteModal .btn-blue{background:linear-gradient(180deg,#939399 0%,#6e6e75 100%);color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 10px 24px rgba(0,0,0,.28)}
+#quoteModal .btn:active{opacity:.78;transform:scale(.985)}
+#quoteModal .btn-cancel{background:transparent;color:rgba(255,255,255,.48);border:none;box-shadow:none;height:40px;margin-top:6px;font-size:13px}
 .field input::placeholder,.field textarea::placeholder{color:var(--sub2)}
 .btn{width:100%;padding:13px;border:none;border-radius:12px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;margin-top:4px}
 .btn-blue{background:var(--blue);color:#fff}
@@ -174,20 +186,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
   <div class="snow-container" id="snowContainer"></div>
 </div>
 <div class="ls-clock">
-  <div class="ls-time" id="lockTime">00:43</div>
-  <div class="ls-date"><div class="d1" id="lockDateShort">1/18</div><div class="d2" id="lockDateLong">Sun Oct 25</div></div>
+  <div class="ls-time" id="lockTime">17:40</div>
+  <div class="ls-date"><div class="d1" id="lockDateShort">12/21</div><div class="d2" id="lockDateLong">Mon Dec 21</div></div>
 </div>
-<div class="ls-chips">
-  <div class="ls-weather">
-    <div class="ring" id="lsWeatherRing" onclick="event.stopPropagation();refreshWeather(true)" title="点击刷新天气">
-      <span class="w-ico" id="lsWIcon"></span>
-      <span class="w-temp" id="lsWTemp">--°</span>
-    </div>
-    <span id="lsWDesc">加载中</span>
+<div class="ls-insight" onclick="event.stopPropagation()">
+  <div class="ls-quote-wrap" onclick="openQuoteEdit(event)">
+    <div class="ls-quote" id="lsQuote">Be gentle
+with your own pace.</div>
   </div>
-  <div class="ls-note">
-    <div class="w-range" id="lsWRange">最高 --° 最低 --°</div>
-    <div class="w-sub" id="lsWSub">定位中…</div>
+  <div class="ls-sun">
+    <div class="sun-item">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M7.1 18.4a4.9 4.9 0 0 1 9.8 0Z" fill="#fff"/><path d="M2.8 19.4h18.4M4.3 16.1l1.6.7M19.7 16.1l-1.6.7M5.3 12.4l1.4 1.2M18.7 12.4l-1.4 1.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M12 6.4V2.6M9.8 4.8 12 2.6l2.2 2.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="lsSunrise">--:--</span>
+    </div>
+    <div class="sun-item">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M7.1 18.4a4.9 4.9 0 0 1 9.8 0Z" fill="#fff"/><path d="M2.8 19.4h18.4M4.3 16.1l1.6.7M19.7 16.1l-1.6.7M5.3 12.4l1.4 1.2M18.7 12.4l-1.4 1.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M12 2.6v3.8M9.8 4.2 12 6.4l2.2-2.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="lsSunset">--:--</span>
+    </div>
   </div>
 </div>
 <!-- 锁屏通知区：现在留空，等微信模块接入后由 JS 动态注入通知卡片（:empty 时自动隐藏） -->
@@ -240,12 +255,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 <div class="modal-overlay" id="addRoleModal"><div class="modal-card"><h2>添加角色</h2><div class="field"><label>角色名</label><input id="arName" placeholder="名字"></div><div class="field"><label>头像颜色</label><select id="arColor"><option value="#667eea,#764ba2">紫色</option><option value="#f093fb,#f5576c">粉色</option><option value="#4facfe,#00f2fe">蓝色</option><option value="#43e97b,#38f9d7">绿色</option><option value="#fa709a,#fee140">暖色</option><option value="#a18cd1,#fbc2eb">淡紫</option><option value="#fccb90,#d57eeb">橙紫</option></select></div><div class="field"><label>角色人设 (System Prompt)</label><textarea id="arPersona" placeholder="在这里写角色的性格、背景..."></textarea></div><button class="btn btn-blue" onclick="saveRole()">添加</button><button class="btn" style="background:rgba(118,118,128,.24);color:var(--sub);margin-top:8px" onclick="closeModal()">取消</button></div></div>
 <div class="modal-overlay" id="apiModal"><div class="modal-card"><h2>API 设置</h2><div class="field"><label>API 地址</label><input id="apiBase" placeholder="https://api.example.com/v1"></div><div class="field"><label>API Key</label><input id="apiKey" type="password" placeholder="sk-..."></div><div class="field"><label>模型</label><input id="apiModel" placeholder="claude-opus-4-6"></div><button class="btn btn-blue" onclick="saveApi()">保存</button><button class="btn" style="background:rgba(118,118,128,.24);color:var(--sub);margin-top:8px" onclick="closeModal()">取消</button></div></div>
 <div class="modal-overlay" id="editRoleModal"><div class="modal-card"><h2>编辑角色</h2><div class="field"><label>角色名</label><input id="erName"></div><div class="field"><label>角色人设</label><textarea id="erPersona"></textarea></div><button class="btn btn-blue" onclick="updateRole()">保存</button><button class="btn btn-red" onclick="deleteRole()">删除角色</button><button class="btn" style="background:rgba(118,118,128,.24);color:var(--sub);margin-top:8px" onclick="closeModal()">取消</button></div></div>
+<div class="modal-overlay" id="quoteModal"><div class="modal-card"><h2>锁屏文案</h2><div class="field"><label>写一句此刻的心情</label><textarea id="quoteInput" maxlength="90" placeholder="Be gentle with your own pace."></textarea></div><button class="btn btn-blue" onclick="saveQuote()">保存</button><button class="btn btn-cancel" onclick="closeModal()">取消</button></div></div>
 <script>
 const APPS=[{id:"wx",icon:"💬",label:"微信",color:"#07c160",page:"wxPage"},{id:"phone",icon:"📞",label:"电话",color:"#30d158",page:"phonePage",dock:!0},{id:"album",icon:"🖼️",label:"相册",color:"#ff9f0a",page:"albumPage",dock:!0},{id:"browser",icon:"🌐",label:"浏览器",color:"#0a84ff",page:"browserPage"},{id:"music",icon:"🎵",label:"音乐",color:"#fc3c44",page:"musicPage"},{id:"notes",icon:"📝",label:"备忘录",color:"#ffd60a",page:"notesPage"},{id:"calendar",icon:"📅",label:"日历",color:"#ff3b30",page:"calendarPage"},{id:"clock",icon:"⏰",label:"时钟",color:"#333",page:"clockPage"},{id:"weather",icon:"🌤️",label:"天气",color:"#1e90ff",page:"weatherPage"},{id:"settings",icon:"⚙️",label:"设置",color:"#8e8e93",page:"settingsPage",dock:!0},{id:"camera",icon:"📷",label:"相机",color:"#333",page:"cameraPage"},{id:"mail",icon:"📮",label:"邮件",color:"#0a84ff",page:"mailPage"},{id:"calc",icon:"🧮",label:"计算器",color:"#333",page:"calcPage"},{id:"health",icon:"💊",label:"健康",color:"#30d158",page:"healthPage"},{id:"map",icon:"🗺️",label:"地图",color:"#30d158",page:"mapPage"},{id:"store",icon:"🛍️",label:"商店",color:"#0a84ff",page:"storePage"}];
 const DOCK_IDS=["phone","wx","album","settings"];
 let api={base:"",key:"",model:"claude-opus-4-6"};
 let roles=[],chats={},curRole=null,sending=!1;
-function init(){fixSafeArea();setCanvasBg("lockScreen");loadData();renderApps();makeSnow();updateClocks();setInterval(updateClocks,1e3);renderWxList();renderRoleSettings();updateApiStatus();initWeather();window.addEventListener("resize",fixSafeArea);window.addEventListener("orientationchange",fixSafeArea)}
+function init(){fixSafeArea();setCanvasBg("lockScreen");loadData();renderApps();makeSnow();updateClocks();setInterval(updateClocks,1e3);renderWxList();renderRoleSettings();updateApiStatus();loadQuote();initWeather();window.addEventListener("resize",fixSafeArea);window.addEventListener("orientationchange",fixSafeArea)}
 /* 独立模式(添加到主屏)下 iOS 会把视口底部截掉一段(screen.height > innerHeight)，此时 env(safe-area-inset-bottom) 再叠加会重复抬高底部按钮，这里检测到截断后把 --safe-b 归零 */
 function fixSafeArea(){
   try{
@@ -255,7 +271,7 @@ function fixSafeArea(){
     else document.documentElement.style.removeProperty("--safe-b");
   }catch(e){}
 }
-/* === 真实天气：多源并发，任一成功即可，失败用上次缓存 === */
+/* === 真实天气：Open-Meteo 免费接口（无需 Key），定位优先 GPS，其次 IP，失败用上次缓存 === */
 let weatherBusy=false,lastWeatherTs=0;
 function weatherSvg(kind){
   const S='fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
@@ -289,17 +305,32 @@ function wmoInfo(c){
   if(c>=95)return{t:"雷阵雨",k:"thunder"};
   return{t:"多云",k:"cloud"};
 }
+function fmtSun(v){
+  if(!v)return "";
+  const s=String(v);let m;
+  m=s.match(/T(\d{2}:\d{2})/);if(m)return m[1];
+  m=s.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  if(m){let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return String(h).padStart(2,"0")+":"+m[2]}
+  m=s.match(/^(\d{1,2}):(\d{2})/);if(m)return String(m[1]).padStart(2,"0")+":"+m[2];
+  return "";
+}
+function wxEn(k){return{sun:"Sunny",moon:"Clear",partly:"Partly cloudy",cloud:"Cloudy",overcast:"Overcast",fog:"Foggy",rain:"Rainy",snow:"Snowy",thunder:"Storm"}[k]||"Cloudy"}
 function renderWeather(w){
   if(!w||w.code==null)return;
   const info=wmoInfo(w.code),kind=(info.k==="sun"&&!w.isDay)?"moon":info.k;
   const ic=document.getElementById("lsWIcon");if(ic)ic.innerHTML=weatherSvg(kind);
-  const t=document.getElementById("lsWTemp");if(t)t.textContent=(w.temp!=null?Math.round(w.temp)+"°":"--°");
-  const d=document.getElementById("lsWDesc");if(d)d.textContent=info.t;
-  const rg=document.getElementById("lsWRange");
-  if(rg){const mx=(w.max!=null&&isFinite(w.max))?Math.round(w.max)+"°":"--°",mn=(w.min!=null&&isFinite(w.min))?Math.round(w.min)+"°":"--°";rg.textContent="最高 "+mx+" 最低 "+mn}
-  const sub=document.getElementById("lsWSub");
-  if(sub){const bits=[];if(w.city)bits.push(w.city);if(w.app!=null)bits.push("体感 "+Math.round(w.app)+"°");if(w.hum!=null)bits.push("湿度 "+w.hum+"%");sub.textContent=bits.join(" · ")}
+  const t=document.getElementById("lsWTemp");if(t)t.textContent=(w.temp!=null?Math.round(w.temp)+"°":"--°")+" · "+wxEn(kind);
+  const sr=document.getElementById("lsSunrise");if(sr)sr.textContent=fmtSun(w.sunrise)||"--:--";
+  const ss=document.getElementById("lsSunset");if(ss)ss.textContent=fmtSun(w.sunset)||"--:--";
 }
+/* 锁屏可编辑英文文案（简洁图片风），点击修改，存 localStorage */
+const DEFAULT_QUOTE="Be gentle\nwith your own pace.";
+const OLD_DEFAULTS=["Answers of autumn are on the road...","Do one thing every day that scares you.","You are unique to me","Be gentle with your own pace."];
+let quoteText=DEFAULT_QUOTE;
+function loadQuote(){try{let q=localStorage.getItem("lp_quote");if(q){if(q.trim().toLowerCase()==="my love"||OLD_DEFAULTS.includes(q.trim())){q=DEFAULT_QUOTE;localStorage.setItem("lp_quote",q)}quoteText=q}}catch(e){}renderQuote()}
+function renderQuote(){const el=document.getElementById("lsQuote");if(el)el.textContent=quoteText}
+function openQuoteEdit(e){if(e)e.stopPropagation();const i=document.getElementById("quoteInput");if(i)i.value=quoteText;document.getElementById("quoteModal").classList.add("show")}
+function saveQuote(){const i=document.getElementById("quoteInput");quoteText=(i&&i.value.trim())||DEFAULT_QUOTE;try{localStorage.setItem("lp_quote",quoteText)}catch(e){}renderQuote();closeModal()}
 /* 带超时的 fetch（iOS 上网络被拦时不会一直挂着） */
 function fetchJson(url,ms){
   return new Promise((resolve,reject)=>{
@@ -352,7 +383,7 @@ async function getPosition(){
   try{return await gpsPos()}catch(e){}
   return {lat:39.9042,lon:116.4074,city:"北京"};
 }
-/* 天气源：Open-Meteo / wttr.in / suyanw 并发，任一成功即可 */
+/* 天气源：Open-Meteo 为主，wttr.in 与 suyanw 为备用，任一可用即可 */
 function codeFromText(t){
   t=t||"";
   if(/雷/.test(t))return 95;
@@ -379,16 +410,16 @@ function wwoToWmo(c){
 }
 function dayNow(){const h=new Date().getHours();return h>=6&&h<18}
 async function weatherOpenMeteo(pos){
-  const u="https://api.open-meteo.com/v1/forecast?latitude="+pos.lat.toFixed(4)+"&longitude="+pos.lon.toFixed(4)+"¤t=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
+  const u="https://api.open-meteo.com/v1/forecast?latitude="+pos.lat.toFixed(4)+"&longitude="+pos.lon.toFixed(4)+"¤t=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=1";
   const j=await fetchJson(u,8000);
   if(!j||!j.current)throw new Error("bad data");
-  return {temp:j.current.temperature_2m,hum:j.current.relative_humidity_2m,app:j.current.apparent_temperature,isDay:j.current.is_day===1,code:j.current.weather_code,max:j.daily&&j.daily.temperature_2m_max?j.daily.temperature_2m_max[0]:null,min:j.daily&&j.daily.temperature_2m_min?j.daily.temperature_2m_min[0]:null};
+  return {temp:j.current.temperature_2m,hum:j.current.relative_humidity_2m,app:j.current.apparent_temperature,isDay:j.current.is_day===1,code:j.current.weather_code,max:j.daily&&j.daily.temperature_2m_max?j.daily.temperature_2m_max[0]:null,min:j.daily&&j.daily.temperature_2m_min?j.daily.temperature_2m_min[0]:null,sunrise:j.daily&&j.daily.sunrise?fmtSun(j.daily.sunrise[0]):"",sunset:j.daily&&j.daily.sunset?fmtSun(j.daily.sunset[0]):""};
 }
 async function weatherWttr(pos){
   const j=await fetchJson("https://wttr.in/"+pos.lat.toFixed(3)+","+pos.lon.toFixed(3)+"?format=j1",9000);
-  const c=j&&j.current_condition&&j.current_condition[0],w=j&&j.weather&&j.weather[0];
+  const c=j&&j.current_condition&&j.current_condition[0],w=j&&j.weather&&j.weather[0],a=w&&w.astronomy&&w.astronomy[0];
   if(!c)throw new Error("bad data");
-  return {temp:+c.temp_C,hum:+c.humidity,app:+c.FeelsLikeC,isDay:dayNow(),code:wwoToWmo(+c.weatherCode),max:w?+w.maxtempC:null,min:w?+w.mintempC:null};
+  return {temp:+c.temp_C,hum:+c.humidity,app:+c.FeelsLikeC,isDay:dayNow(),code:wwoToWmo(+c.weatherCode),max:w?+w.maxtempC:null,min:w?+w.mintempC:null,sunrise:a?fmtSun(a.sunrise):"",sunset:a?fmtSun(a.sunset):""};
 }
 async function weatherSuyanw(pos){
   if(!pos.city||!/[\u4e00-\u9fa5]/.test(pos.city))throw new Error("no city name");
@@ -398,23 +429,23 @@ async function weatherSuyanw(pos){
   let mx=+d.temp,mn=+d.tempn;
   if(!(mn>-90&&mn<70))mn=null;
   if(!(mx>-90&&mx<70)||(mn!=null&&mx<mn))mx=Math.max(+cur.temp,mn!=null?mn:+cur.temp);
-  return {temp:+cur.temp,hum:parseInt(cur.humidity,10)||null,app:null,isDay:dayNow(),code:codeFromText(cur.weather||d.weather||""),max:mx,min:mn,city:d.city||pos.city};
+  return {temp:+cur.temp,hum:parseInt(cur.humidity,10)||null,app:null,isDay:dayNow(),code:codeFromText(cur.weather||d.weather||""),max:mx,min:mn,city:d.city||pos.city,sunrise:fmtSun(d.sunrise||cur.sunrise),sunset:fmtSun(d.sunset||cur.sunset)};
 }
 async function refreshWeather(manual){
   if(weatherBusy)return;weatherBusy=true;
-  if(manual){const d=document.getElementById("lsWDesc");if(d)d.textContent="更新中…"}
+  if(manual){const d=document.getElementById("lsWTemp");if(d)d.textContent="--° · 更新中"}
   try{
     const pos=await getPosition();
-    const tasks=[weatherOpenMeteo(pos),weatherWttr(pos)];
-    if(pos.city&&/[\u4e00-\u9fa5]/.test(pos.city))tasks.push(weatherSuyanw(pos));
-    const w=await firstOk(tasks);
+    let w=null;
+    try{w=await weatherOpenMeteo(pos)}catch(e){}
+    if(!w){const tasks=[weatherWttr(pos)];if(pos.city&&/[\u4e00-\u9fa5]/.test(pos.city))tasks.push(weatherSuyanw(pos));w=await firstOk(tasks)}
     w.city=w.city||pos.city||"";
     w.ts=Date.now();
     renderWeather(w);lastWeatherTs=w.ts;
     try{localStorage.setItem("lp_weather",JSON.stringify(w))}catch(e){}
   }catch(err){
     let c=null;try{c=JSON.parse(localStorage.getItem("lp_weather")||"null")}catch(e){}
-    if(c){renderWeather(c);lastWeatherTs=c.ts||0}else{const d=document.getElementById("lsWDesc");if(d)d.textContent="天气获取失败";const s=document.getElementById("lsWSub");if(s)s.textContent="点击圆环重试"}
+    if(c){renderWeather(c);lastWeatherTs=c.ts||0}else{const d=document.getElementById("lsWTemp");if(d)d.textContent="--° · 获取失败";const a=document.getElementById("lsSunrise");if(a)a.textContent="--:--";const b=document.getElementById("lsSunset");if(b)b.textContent="--:--"}
   }
   weatherBusy=false;
 }
@@ -427,7 +458,7 @@ function initWeather(){
 function loadData(){try{const a=localStorage.getItem("lp_api");if(a)api=JSON.parse(a);const r=localStorage.getItem("lp_roles");if(r)roles=JSON.parse(r);const c=localStorage.getItem("lp_chats");if(c)chats=JSON.parse(c)}catch(e){}}
 function saveData(){localStorage.setItem("lp_api",JSON.stringify(api));localStorage.setItem("lp_roles",JSON.stringify(roles));localStorage.setItem("lp_chats",JSON.stringify(chats))}
 function makeSnow(){const c=document.getElementById("snowContainer");if(!c)return;let h="";for(let i=0;i<46;i++){const s=(2+Math.random()*4).toFixed(1),l=(Math.random()*100).toFixed(1),dur=(6+Math.random()*9).toFixed(1),delay=(-Math.random()*15).toFixed(1),op=(.35+Math.random()*.6).toFixed(2);h+='<div class="snowflake" style="left:'+l+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+dur+'s;animation-delay:'+delay+'s;opacity:'+op+'"></div>'}c.innerHTML=h}
-function updateClocks(){const n=new Date(),t=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");const mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],dy=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];const lt=document.getElementById("lockTime");if(lt)lt.textContent=t;const ds=document.getElementById("lockDateShort");if(ds)ds.textContent=(n.getMonth()+1)+"/"+n.getDate();const dl=document.getElementById("lockDateLong");if(dl)dl.textContent=dy[n.getDay()]+" "+mo[n.getMonth()]+" "+n.getDate();const ds2=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"],dstr=(n.getMonth()+1)+"月"+n.getDate()+"日 "+ds2[n.getDay()];const ht=document.getElementById("homeTime");if(ht)ht.textContent=t+" · "+dstr}
+function updateClocks(){const n=new Date(),t=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");const mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],dy=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];const lt=document.getElementById("lockTime");if(lt)lt.textContent=t;const ds=document.getElementById("lockDateShort");if(ds)ds.textContent=(n.getMonth()+1)+"/"+n.getDate();const ds2=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"],dstr=(n.getMonth()+1)+"月"+n.getDate()+"日 "+ds2[n.getDay()];const dl=document.getElementById("lockDateLong");if(dl)dl.textContent=dy[n.getDay()]+" "+mo[n.getMonth()]+" "+n.getDate();const ht=document.getElementById("homeTime");if(ht)ht.textContent=t+" · "+dstr}
 function renderApps(){const grid=document.getElementById("appGrid"),dock=document.getElementById("dock");grid.innerHTML="";dock.innerHTML="";APPS.forEach(a=>{DOCK_IDS.includes(a.id)?dock.appendChild(makeAppIcon(a)):grid.appendChild(makeAppIcon(a))})}
 function makeAppIcon(a){const d=document.createElement("div");d.className="app-icon";d.onclick=()=>openApp(a.page);const b=document.createElement("div");b.className="icon-box";b.style.background=a.color;b.textContent=a.icon;if(a.id==="wx"&&roles.length>0){const badge=document.createElement("div");badge.className="icon-badge";badge.textContent=roles.length;b.appendChild(badge)}const l=document.createElement("div");l.className="app-label";l.textContent=a.label;d.appendChild(b);d.appendChild(l);return d}
 /* 全屏(Core/Safari 独立模式)下页面底部安全区会露出页面画布色，这里把画布色设成与当前页面底部一致，避免出现黑块 */
