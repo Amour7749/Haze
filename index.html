@@ -10,16 +10,15 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0a0a0a;--text:#fff;--sub:rgba(235,235,245,.6);--sub2:rgba(235,235,245,.3);--border:rgba(84,84,88,.35);--card:rgba(28,28,30,.92);--blue:#0a84ff;--green:#30d158;--red:#ff453a;--orange:#ff9f0a;--purple:#bf5af2;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;padding:0;overflow:hidden}
-/* 兜底底色跟随主题；真正的壁纸铺在下方 fixed 背景层上。
-   注意：绝不使用 background-attachment:fixed —— iOS 独立模式下它配合 cover 会漏算被裁视口段，底部露出纯色横条。 */
+/* 壁纸直接铺在 html 根元素：根元素背景会传播到整个画布（含安全区），且不用 background-attachment:fixed，避免 iOS cover 漏算被裁视口段。 */
 :root{--lock-bg:linear-gradient(180deg,#eef1f4 0%,#e7ebef 28%,#e0e5ea 52%,#eaedf1 74%,#f3f5f8 100%);--home-bg:linear-gradient(170deg,#0c0c0c,#141414 30%,#0f0f0f 60%,#0a0a0a);--lock-bc:#e6e8ea;--home-bc:#101012}
-html.lock-bg{background-color:var(--lock-bc)}
-html.home-bg{background-color:var(--home-bc)}
-body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none}
-/* 全屏背景层：position:fixed + inset:0 尺寸恒等于可视视口，cover 基于它计算，添加到主屏后也铺满到底，不会露底 */
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-size:cover,cover;background-position:center center,center center;background-repeat:no-repeat,no-repeat}
-body.lock-bg::before{background-image:var(--lock-bg);background-color:var(--lock-bc);animation:bgDrift 26s ease-in-out infinite}
-body.home-bg::before{background-image:var(--home-bg);background-color:var(--home-bc)}
+html.lock-bg{background-color:var(--lock-bc);background-image:var(--lock-bg);background-size:cover,cover;background-position:center center,center center;background-repeat:no-repeat,no-repeat}
+html.home-bg{background-color:var(--home-bc);background-image:var(--home-bg);background-size:cover,cover;background-position:center center,center center;background-repeat:no-repeat,no-repeat}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none;background:transparent}
+/* 真实全屏背景层：与 html 用同一张壁纸，高度由 JS 按物理屏幕撑开，覆盖被裁掉的底部安全区；两层同图，无色差 */
+#bgLayer{position:fixed;top:0;left:0;right:0;height:100%;z-index:0;pointer-events:none;background-color:var(--lock-bc);background-size:cover,cover;background-position:center center,center center;background-repeat:no-repeat,no-repeat}
+body.lock-bg #bgLayer{background-image:var(--lock-bg);animation:bgDrift 26s ease-in-out infinite}
+body.home-bg #bgLayer{background-image:var(--home-bg);background-color:var(--home-bc)}
 .page{position:fixed;inset:0;z-index:1;display:none;flex-direction:column;overflow:hidden}
 .page.active{display:flex}
 @keyframes pageIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
@@ -232,6 +231,7 @@ body.flash-on .ls-brand{opacity:0}
 </style>
 </head>
 <body class="lock-bg">
+<div id="bgLayer"></div>
 <div class="page active" id="lockScreen" onclick="unlock()">
 <div class="ls-scene">
   <div class="ls-moon"></div>
@@ -337,6 +337,13 @@ function fixSafeArea(){
     const crop=Math.max(0,(window.screen.height||0)-window.innerHeight);
     if(standalone&&crop>24)document.documentElement.style.setProperty("--safe-b","0px");
     else document.documentElement.style.removeProperty("--safe-b");
+    /* 关键：把背景层高度撑到物理屏幕高度（含被裁掉的安全区段），确保壁纸铺满到屏幕最底部，杜绝底部露底横条 */
+    const bg=document.getElementById("bgLayer");
+    if(bg){
+      const physical=window.screen.height||window.innerHeight;
+      const h=Math.max(window.innerHeight,physical)+Math.max(0,crop)+2;
+      bg.style.height=h+"px";
+    }
   }catch(e){}
 }
 /* === 真实天气：Open-Meteo 免费接口（无需 Key），定位优先 GPS，其次 IP，失败用上次缓存 === */
