@@ -27,7 +27,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 .snow-container{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .snowflake{position:absolute;top:-12px;background:rgba(255,255,255,.9);border-radius:50%;animation:snowfall linear infinite}
 @keyframes snowfall{0%{transform:translateY(-12px) translateX(0);opacity:1}50%{transform:translateY(52vh) translateX(28px);opacity:.85}100%{transform:translateY(108vh) translateX(-18px);opacity:0}}
-.ls-close{position:absolute;top:calc(44px + var(--safe-t));left:20px;font-size:26px;line-height:1;color:rgba(255,255,255,.92);z-index:4;text-shadow:0 1px 4px rgba(0,0,0,.25)}
 .ls-clock{position:absolute;top:calc(50px + var(--safe-t));left:0;right:0;display:flex;justify-content:center;align-items:flex-start;gap:14px;z-index:3;text-shadow:0 2px 12px rgba(0,0,0,.28)}
 .ls-time{font-size:48px;font-weight:800;letter-spacing:-2px;line-height:1}
 .ls-date{padding-top:5px;line-height:1.12}
@@ -75,10 +74,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
 .icon-box{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .15s;position:relative;background:rgba(255,255,255,.08) !important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);box-shadow:0 2px 12px rgba(0,0,0,.3)}
 .icon-badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:11px;font-weight:600;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .app-label{font-size:11px;color:rgba(255,255,255,.75);text-align:center;line-height:1.2;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.3px}
-.dock{position:fixed;bottom:0;left:0;right:0;padding:12px 28px calc(16px + var(--safe-b));background:rgba(30,30,30,.94);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;z-index:50}
-.dock::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * var(--safe-b));height:var(--safe-b);background:rgba(30,30,30,.94)}
+.dock{position:fixed;bottom:0;left:0;right:0;padding:10px 26px calc(6px + var(--safe-b));background:rgba(30,30,30,.94);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;z-index:50}
 .dock .app-icon .app-label{display:none}
-.home-dots{text-align:center;padding:14px 0 90px;font-size:8px;color:var(--sub2);letter-spacing:6px}
+.home-dots{text-align:center;padding:12px 0 84px;font-size:8px;color:var(--sub2);letter-spacing:6px}
 .top-bar{flex-shrink:0;padding:calc(12px + var(--safe-t)) 16px 12px;background:rgba(255,255,255,.04);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px;z-index:10}
 .back-btn{background:none;border:none;color:var(--blue);font-size:17px;cursor:pointer;padding:4px 0;display:flex;align-items:center;gap:2px}
 .back-btn:active{opacity:.5}
@@ -175,7 +173,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;co
   </div>
   <div class="snow-container" id="snowContainer"></div>
 </div>
-<div class="ls-close">✕</div>
 <div class="ls-clock">
   <div class="ls-time" id="lockTime">00:43</div>
   <div class="ls-date"><div class="d1" id="lockDateShort">1/18</div><div class="d2" id="lockDateLong">Sun Oct 25</div></div>
@@ -248,8 +245,17 @@ const APPS=[{id:"wx",icon:"💬",label:"微信",color:"#07c160",page:"wxPage"},{
 const DOCK_IDS=["phone","wx","album","settings"];
 let api={base:"",key:"",model:"claude-opus-4-6"};
 let roles=[],chats={},curRole=null,sending=!1;
-function init(){setCanvasBg("lockScreen");loadData();renderApps();makeSnow();updateClocks();setInterval(updateClocks,1e3);renderWxList();renderRoleSettings();updateApiStatus();initWeather()}
-/* === 真实天气：Open-Meteo 免费接口（无需 Key），定位优先 GPS，其次 IP，失败用上次缓存 === */
+function init(){fixSafeArea();setCanvasBg("lockScreen");loadData();renderApps();makeSnow();updateClocks();setInterval(updateClocks,1e3);renderWxList();renderRoleSettings();updateApiStatus();initWeather();window.addEventListener("resize",fixSafeArea);window.addEventListener("orientationchange",fixSafeArea)}
+/* 独立模式(添加到主屏)下 iOS 会把视口底部截掉一段(screen.height > innerHeight)，此时 env(safe-area-inset-bottom) 再叠加会重复抬高底部按钮，这里检测到截断后把 --safe-b 归零 */
+function fixSafeArea(){
+  try{
+    const standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);
+    const crop=Math.max(0,(window.screen.height||0)-window.innerHeight);
+    if(standalone&&crop>24)document.documentElement.style.setProperty("--safe-b","0px");
+    else document.documentElement.style.removeProperty("--safe-b");
+  }catch(e){}
+}
+/* === 真实天气：多源并发，任一成功即可，失败用上次缓存 === */
 let weatherBusy=false,lastWeatherTs=0;
 function weatherSvg(kind){
   const S='fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
@@ -287,35 +293,123 @@ function renderWeather(w){
   if(!w||w.code==null)return;
   const info=wmoInfo(w.code),kind=(info.k==="sun"&&!w.isDay)?"moon":info.k;
   const ic=document.getElementById("lsWIcon");if(ic)ic.innerHTML=weatherSvg(kind);
-  const t=document.getElementById("lsWTemp");if(t)t.textContent=Math.round(w.temp)+"°";
+  const t=document.getElementById("lsWTemp");if(t)t.textContent=(w.temp!=null?Math.round(w.temp)+"°":"--°");
   const d=document.getElementById("lsWDesc");if(d)d.textContent=info.t;
-  const rg=document.getElementById("lsWRange");if(rg)rg.textContent="最高 "+Math.round(w.max)+"° 最低 "+Math.round(w.min)+"°";
+  const rg=document.getElementById("lsWRange");
+  if(rg){const mx=(w.max!=null&&isFinite(w.max))?Math.round(w.max)+"°":"--°",mn=(w.min!=null&&isFinite(w.min))?Math.round(w.min)+"°":"--°";rg.textContent="最高 "+mx+" 最低 "+mn}
   const sub=document.getElementById("lsWSub");
   if(sub){const bits=[];if(w.city)bits.push(w.city);if(w.app!=null)bits.push("体感 "+Math.round(w.app)+"°");if(w.hum!=null)bits.push("湿度 "+w.hum+"%");sub.textContent=bits.join(" · ")}
 }
-function getPosition(){
-  return new Promise(resolve=>{
-    const fallback=async()=>{
-      try{const r=await fetch("https://ipwho.is/?lang=zh-CN");const j=await r.json();if(j&&j.success!==false&&j.latitude!=null){resolve({lat:j.latitude,lon:j.longitude,city:j.city||""});return}}catch(e){}
-      resolve({lat:39.9042,lon:116.4074,city:"北京"});
-    };
-    if(!navigator.geolocation){fallback();return}
-    navigator.geolocation.getCurrentPosition(
-      p=>resolve({lat:p.coords.latitude,lon:p.coords.longitude,city:""}),
-      fallback,
-      {timeout:6000,maximumAge:600000,enableHighAccuracy:false}
-    );
+/* 带超时的 fetch（iOS 上网络被拦时不会一直挂着） */
+function fetchJson(url,ms){
+  return new Promise((resolve,reject)=>{
+    let settled=false;
+    const ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+    const timer=setTimeout(()=>{if(settled)return;settled=true;try{ctrl&&ctrl.abort()}catch(e){};reject(new Error("timeout"))},ms||8000);
+    const opts=ctrl?{signal:ctrl.signal}:{};
+    fetch(url,opts).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(j=>{
+      if(settled)return;settled=true;clearTimeout(timer);resolve(j);
+    }).catch(e=>{if(settled)return;settled=true;clearTimeout(timer);reject(e)});
   });
+}
+function firstOk(ps){
+  return new Promise((resolve,reject)=>{
+    let left=ps.length;const errs=[];
+    if(!left){reject(new Error("no source"));return}
+    ps.forEach((p,i)=>{
+      Promise.resolve(p).then(resolve).catch(e=>{errs[i]=e;if(--left===0)reject(errs.find(Boolean)||new Error("all failed"))});
+    });
+  });
+}
+/* 定位：IP 定位优先（免权限、主屏独立模式也能用），全部失败再尝试 GPS，最后默认北京 */
+function ipPosVore(){
+  return fetchJson("https://api.vore.top/api/IPdata",6000).then(j=>{
+    const d=j&&j.detail;
+    if(d&&d.latitude!=null&&d.longitude!=null&&d.latitude!=="")return{lat:+d.latitude,lon:+d.longitude,city:d.city||(j.ipdata&&j.ipdata.info2)||""};
+    throw new Error("vore");
+  });
+}
+function ipPosWho(){
+  return fetchJson("https://ipwho.is/?lang=zh-CN",6000).then(j=>{
+    if(j&&j.success!==false&&j.latitude!=null)return{lat:+j.latitude,lon:+j.longitude,city:j.city||""};
+    throw new Error("ipwho");
+  });
+}
+function gpsPos(){
+  return new Promise((resolve,reject)=>{
+    try{
+      if(!navigator.geolocation){reject(new Error("no geolocation"));return}
+      navigator.geolocation.getCurrentPosition(
+        p=>resolve({lat:+p.coords.latitude,lon:+p.coords.longitude,city:""}),
+        ()=>reject(new Error("geolocation failed")),
+        {timeout:5000,maximumAge:600000,enableHighAccuracy:false}
+      );
+    }catch(e){reject(e)}
+  });
+}
+async function getPosition(){
+  try{return await firstOk([ipPosVore(),ipPosWho()])}catch(e){}
+  try{return await gpsPos()}catch(e){}
+  return {lat:39.9042,lon:116.4074,city:"北京"};
+}
+/* 天气源：Open-Meteo / wttr.in / suyanw 并发，任一成功即可 */
+function codeFromText(t){
+  t=t||"";
+  if(/雷/.test(t))return 95;
+  if(/雪|冰粒/.test(t))return 73;
+  if(/雨/.test(t))return 63;
+  if(/雾|霾/.test(t))return 45;
+  if(/阴/.test(t))return 3;
+  if(/多云|局部/.test(t))return 2;
+  if(/晴/.test(t))return 0;
+  return 2;
+}
+function wwoToWmo(c){
+  if(c===113)return 0;
+  if(c===116)return 1;
+  if(c===119)return 2;
+  if(c===122)return 3;
+  if(c===143||c===248||c===260)return 45;
+  if(c===200||c===386||c===389||c===392||c===395)return 95;
+  if([179,182,185,281,284,311,314,317,350,362,365,374,377].indexOf(c)>=0)return 66;
+  if([227,230,320,323,326,329,332,335,338,368,371].indexOf(c)>=0)return 73;
+  if([176,263,266,293,296,299,353].indexOf(c)>=0)return 53;
+  if([302,305,308,356,359].indexOf(c)>=0)return 63;
+  return 2;
+}
+function dayNow(){const h=new Date().getHours();return h>=6&&h<18}
+async function weatherOpenMeteo(pos){
+  const u="https://api.open-meteo.com/v1/forecast?latitude="+pos.lat.toFixed(4)+"&longitude="+pos.lon.toFixed(4)+"¤t=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
+  const j=await fetchJson(u,8000);
+  if(!j||!j.current)throw new Error("bad data");
+  return {temp:j.current.temperature_2m,hum:j.current.relative_humidity_2m,app:j.current.apparent_temperature,isDay:j.current.is_day===1,code:j.current.weather_code,max:j.daily&&j.daily.temperature_2m_max?j.daily.temperature_2m_max[0]:null,min:j.daily&&j.daily.temperature_2m_min?j.daily.temperature_2m_min[0]:null};
+}
+async function weatherWttr(pos){
+  const j=await fetchJson("https://wttr.in/"+pos.lat.toFixed(3)+","+pos.lon.toFixed(3)+"?format=j1",9000);
+  const c=j&&j.current_condition&&j.current_condition[0],w=j&&j.weather&&j.weather[0];
+  if(!c)throw new Error("bad data");
+  return {temp:+c.temp_C,hum:+c.humidity,app:+c.FeelsLikeC,isDay:dayNow(),code:wwoToWmo(+c.weatherCode),max:w?+w.maxtempC:null,min:w?+w.mintempC:null};
+}
+async function weatherSuyanw(pos){
+  if(!pos.city||!/[\u4e00-\u9fa5]/.test(pos.city))throw new Error("no city name");
+  const j=await fetchJson("https://api.suyanw.cn/api/weather.php?city="+encodeURIComponent(pos.city),7000);
+  const d=j&&j.data,cur=d&&d.current;
+  if(!cur||cur.temp==null||isNaN(+cur.temp))throw new Error("bad data");
+  let mx=+d.temp,mn=+d.tempn;
+  if(!(mn>-90&&mn<70))mn=null;
+  if(!(mx>-90&&mx<70)||(mn!=null&&mx<mn))mx=Math.max(+cur.temp,mn!=null?mn:+cur.temp);
+  return {temp:+cur.temp,hum:parseInt(cur.humidity,10)||null,app:null,isDay:dayNow(),code:codeFromText(cur.weather||d.weather||""),max:mx,min:mn,city:d.city||pos.city};
 }
 async function refreshWeather(manual){
   if(weatherBusy)return;weatherBusy=true;
   if(manual){const d=document.getElementById("lsWDesc");if(d)d.textContent="更新中…"}
   try{
     const pos=await getPosition();
-    const u="https://api.open-meteo.com/v1/forecast?latitude="+pos.lat.toFixed(4)+"&longitude="+pos.lon.toFixed(4)+"¤t=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
-    const r=await fetch(u);if(!r.ok)throw new Error("weather "+r.status);
-    const j=await r.json();
-    const w={temp:j.current.temperature_2m,hum:j.current.relative_humidity_2m,app:j.current.apparent_temperature,isDay:j.current.is_day===1,code:j.current.weather_code,max:j.daily.temperature_2m_max[0],min:j.daily.temperature_2m_min[0],city:pos.city||"",ts:Date.now()};
+    const tasks=[weatherOpenMeteo(pos),weatherWttr(pos)];
+    if(pos.city&&/[\u4e00-\u9fa5]/.test(pos.city))tasks.push(weatherSuyanw(pos));
+    const w=await firstOk(tasks);
+    w.city=w.city||pos.city||"";
+    w.ts=Date.now();
     renderWeather(w);lastWeatherTs=w.ts;
     try{localStorage.setItem("lp_weather",JSON.stringify(w))}catch(e){}
   }catch(err){
