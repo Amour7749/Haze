@@ -11,7 +11,7 @@
 :root{--bg:#0a0a0a;--text:#fff;--sub:rgba(235,235,245,.6);--sub2:rgba(235,235,245,.3);--border:rgba(84,84,88,.35);--card:rgba(28,28,30,.92);--blue:#0a84ff;--green:#30d158;--red:#ff453a;--orange:#ff9f0a;--purple:#bf5af2;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;padding:0;overflow:hidden}
 /* 壁纸直接铺在 html 根元素：根元素背景会传播到整个画布（含安全区），且不用 background-attachment:fixed，避免 iOS cover 漏算被裁视口段。 */
-:root{--lock-bg:linear-gradient(180deg,#eef1f4 0%,#e7ebef 28%,#e0e5ea 52%,#eaedf1 70%,#f3f5f8 82%,#f3f5f8 100%);--home-bg:linear-gradient(170deg,#0c0c0c,#141414 30%,#0f0f0f 58%,#0a0a0a 80%,#0a0a0a 100%);--lock-bc:#f3f5f8;--home-bc:#0a0a0a}
+:root{--lock-bg:linear-gradient(180deg,#eef1f4 0%,#e7ebef 28%,#e0e5ea 52%,#eaedf1 70%,#f3f5f8 82%,#f3f5f8 100%);--home-bg:linear-gradient(170deg,#0c0c0c,#141414 30%,#0f0f0f 58%,#0a0a0a 78%,#101012 100%);--lock-bc:#f3f5f8;--home-bc:#101012}
 html.lock-bg{background-color:var(--lock-bc);background-image:var(--lock-bg);background-size:cover,cover;background-position:center center,center center;background-repeat:no-repeat,no-repeat}
 html.home-bg{background-color:var(--home-bc);background-image:var(--home-bg);background-size:cover,cover;background-position:center center,center center;background-repeat:no-repeat,no-repeat}
 body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none;background:transparent}
@@ -130,7 +130,7 @@ body.flash-on .ls-brand{opacity:0}
 .icon-box{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .15s;position:relative;background:rgba(255,255,255,.08) !important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);box-shadow:0 2px 12px rgba(0,0,0,.3)}
 .icon-badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:11px;font-weight:600;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .app-label{font-size:11px;color:rgba(255,255,255,.75);text-align:center;line-height:1.2;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.3px}
-.dock{position:fixed;bottom:var(--dock-drop,0px);left:0;right:0;padding:8px 24px calc(4px + var(--safe-b));background:linear-gradient(180deg,rgba(26,26,28,.72) 0%,rgba(16,16,18,.97) 100%);backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);border-top:1px solid rgba(255,255,255,.06);display:grid;grid-template-columns:repeat(4,1fr);gap:12px;z-index:50}
+.dock{position:fixed;bottom:0;left:0;right:0;padding:8px 24px calc(4px + var(--safe-b));background:linear-gradient(180deg,rgba(26,26,28,.72) 0%,rgba(16,16,18,.97) 100%);backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);border-top:1px solid rgba(255,255,255,.06);display:grid;grid-template-columns:repeat(4,1fr);gap:12px;z-index:50}
 .dock .app-icon .app-label{display:none}
 .dock .icon-box{width:58px;height:58px;font-size:23px}
 .home-dots{text-align:center;padding:12px 0 92px;font-size:8px;color:var(--sub2);letter-spacing:6px}
@@ -339,11 +339,8 @@ function fixSafeArea(){
     const crop=Math.max(0,(window.screen.height||0)-window.innerHeight);
     if(standalone&&crop>24){
       document.documentElement.style.setProperty("--safe-b","0px");
-      /* Dock 往下顶到被裁掉的视口段，让微信/电话那一栏更贴近屏幕物理底部 */
-      document.documentElement.style.setProperty("--dock-drop",(-crop)+"px");
     }else{
       document.documentElement.style.removeProperty("--safe-b");
-      document.documentElement.style.removeProperty("--dock-drop");
     }
     /* 关键：把背景层高度撑到物理屏幕高度（含被裁掉的安全区段），确保壁纸铺满到屏幕最底部，杜绝底部露底横条 */
     const bg=document.getElementById("bgLayer");
@@ -666,7 +663,7 @@ const THEME_DAWN='url("https://images.unsplash.com/photo-1500534623283-312aade48
 const LOCK_MASK='linear-gradient(180deg,rgba(255,255,255,.50) 0%,rgba(255,255,255,.34) 30%,rgba(255,255,255,.30) 52%,rgba(255,255,255,.48) 72%,rgba(250,251,252,.62) 100%)';
 const HOME_MASK='linear-gradient(170deg,rgba(8,8,10,.42),rgba(12,12,14,.68))';
 const MIST_LOCK='linear-gradient(180deg,#eef1f4 0%,#e7ebef 28%,#e0e5ea 52%,#eaedf1 70%,#f3f5f8 82%,#f3f5f8 100%)';
-const INK_HOME='linear-gradient(170deg,#0c0c0c,#141414 30%,#0f0f0f 58%,#0a0a0a 80%,#0a0a0a 100%)';
+const INK_HOME='linear-gradient(170deg,#0c0c0c,#141414 30%,#0f0f0f 58%,#0a0a0a 78%,#101012 100%)';
 const FOG_HOME='linear-gradient(170deg,rgba(28,32,38,.42),rgba(28,32,38,.58)),linear-gradient(170deg,#dfe4e9,#c9ced4 45%,#d9dee4 75%,#eef1f4)';
 const WALLPAPERS={
   lock:[
@@ -674,7 +671,7 @@ const WALLPAPERS={
     {id:'rose',name:'玫瑰雾感',bg:LOCK_MASK+','+THEME_ROSE,bc:'#f3f5f8',thumb:THEME_ROSE}
   ],
   home:[
-    {id:'ink',name:'初始黑色',bg:INK_HOME,bc:'#0a0a0a',thumb:INK_HOME},
+    {id:'ink',name:'初始黑色',bg:INK_HOME,bc:'#101012',thumb:INK_HOME},
     {id:'rose',name:'玫瑰夜',bg:HOME_MASK+','+THEME_ROSE,bc:'#141414',thumb:THEME_ROSE}
   ]
 };
